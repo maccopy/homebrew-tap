@@ -1,17 +1,18 @@
 cask "maccopy" do
-  version "untagged-493415f5fa62ac3b3940"
-  sha256 "ab0d5ee7de85a7cd03156780a004bddb4015fb68d698853389d42328b6bd1d58"
+  version "2.0.0"
+  sha256 "c6309177ed1449c65dd83729b9e359b2e635838db5634cee9f3f52a0b6527c24"
 
-  url "https://github.com/maccopy/maccopy/releases/download/#{version}/Maccopy.zip"
+  url "https://github.com/maccopy/maccopy/releases/download/v#{version}/Maccopy-#{version}.tar.gz"
   name "Maccopy"
   desc "Menu bar clipboard history manager"
   homepage "https://maccopy.github.io/maccopy/"
 
   livecheck do
-    url "https://github.com/maccopy/maccopy"
+    url :url
     strategy :github_latest
   end
 
+  auto_updates true
   depends_on macos: :sonoma
 
   app "Maccopy.app"
